@@ -1,0 +1,183 @@
+@model ReservasFodun.Web.ViewModels.Cuenta.ModificarDatosViewModel
+
+@{
+    ViewData["Title"] = "Mis datos";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="text-muted mb-1">Cuenta de usuario</p>
+        <h2>Mis datos</h2>
+    </div>
+    <a href="/Inicio" class="btn btn-outline-secondary">Volver al inicio</a>
+</div>
+
+@if (TempData["MensajeCuenta"] is not null)
+{
+    <div class="alert alert-success">@TempData["MensajeCuenta"]</div>
+}
+
+<form action="/Cuenta/Mis-Datos" method="post" class="panel-form">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="form-section">
+                <h5>Datos personales</h5>
+
+                <div class="mb-3">
+                    <label asp-for="NumeroDocumento" class="form-label"></label>
+                    <input asp-for="NumeroDocumento" class="form-control" readonly />
+                    <small class="text-muted">El documento no se modifica porque identifica su usuario en el sistema.</small>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Nombres" class="form-label"></label>
+                        <input asp-for="Nombres" class="form-control" />
+                        <span asp-validation-for="Nombres" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Apellidos" class="form-label"></label>
+                        <input asp-for="Apellidos" class="form-control" />
+                        <span asp-validation-for="Apellidos" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FechaNacimiento" class="form-label"></label>
+                    <input asp-for="FechaNacimiento" class="form-control" />
+                    <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Celular" class="form-label"></label>
+                        <input asp-for="Celular" class="form-control" />
+                        <span asp-validation-for="Celular" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-6">
+            <section class="form-section">
+                <h5>Ubicacion y seguridad</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DepartamentoId" class="form-label"></label>
+                        <select asp-for="DepartamentoId" asp-items="Model.Departamentos" class="form-select" id="departamentoSelect">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="DepartamentoId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MunicipioId" class="form-label"></label>
+                        <select asp-for="MunicipioId" asp-items="Model.Municipios" class="form-select" id="municipioSelect">
+                            <option value="">Seleccione...</option>
+                        </select>
+                        <span asp-validation-for="MunicipioId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Barrio" class="form-label"></label>
+                        <input asp-for="Barrio" class="form-control" />
+                        <span asp-validation-for="Barrio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Direccion" class="form-label"></label>
+                        <input asp-for="Direccion" class="form-control" />
+                        <span asp-validation-for="Direccion" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TelefonoResidencia" class="form-label"></label>
+                    <input asp-for="TelefonoResidencia" class="form-control" />
+                    <span asp-validation-for="TelefonoResidencia" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PreguntaSecreta" class="form-label"></label>
+                    <select asp-for="PreguntaSecreta" class="form-select">
+                        <option value="">Seleccione una pregunta...</option>
+                        <option>Nombre de su primer colegio</option>
+                        <option>Nombre de su mascota</option>
+                        <option>Ciudad de nacimiento</option>
+                    </select>
+                    <span asp-validation-for="PreguntaSecreta" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RespuestaSecreta" class="form-label"></label>
+                    <input asp-for="RespuestaSecreta" class="form-control" />
+                    <span asp-validation-for="RespuestaSecreta" class="text-danger"></span>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="form-section mt-4">
+        <h5>Autorizaciones</h5>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-check mb-2">
+                    <input asp-for="AutorizaEnvioCorreo" class="form-check-input" />
+                    <label asp-for="AutorizaEnvioCorreo" class="form-check-label"></label>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-check mb-2">
+                    <input asp-for="AutorizaEnvioCelular" class="form-check-input" />
+                    <label asp-for="AutorizaEnvioCelular" class="form-check-label"></label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="acciones-formulario">
+        <a href="/Inicio" class="btn btn-outline-secondary px-4">Cancelar</a>
+        <button type="submit" class="btn btn-danger px-4">Guardar cambios</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const departamentoSelect = document.getElementById('departamentoSelect');
+        const municipioSelect = document.getElementById('municipioSelect');
+
+        departamentoSelect.addEventListener('change', async function () {
+            municipioSelect.innerHTML = '<option value="">Seleccione...</option>';
+
+            if (!this.value) {
+                return;
+            }
+
+            const respuesta = await fetch(`/Cuenta/Municipios-Por-Departamento?departamentoId=${this.value}`);
+            const municipios = await respuesta.json();
+
+            municipios.forEach(function (municipio) {
+                const opcion = document.createElement('option');
+                opcion.value = municipio.id;
+                opcion.textContent = municipio.nombre;
+                municipioSelect.appendChild(opcion);
+            });
+        });
+    </script>
+}

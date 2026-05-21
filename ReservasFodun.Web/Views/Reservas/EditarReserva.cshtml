@@ -1,0 +1,165 @@
+@model ReservasFodun.Web.ViewModels.Reservas.EditarReservaViewModel
+
+@{
+    ViewData["Title"] = "Editar reserva";
+}
+
+<h2 class="mb-4">Editar reserva</h2>
+
+<form action="/Reservas/Editar-Reserva" method="post" class="border rounded p-4 bg-light" id="formularioReserva">
+    @Html.AntiForgeryToken()
+    <input asp-for="ReservaId" type="hidden" />
+    <input asp-for="SitioId" type="hidden" />
+    <input asp-for="AlojamientoId" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <p class="text-muted mb-4">
+        Modifique los datos de la reserva. El sistema valida disponibilidad y recalcula el valor antes de guardar.
+    </p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5 class="border-bottom pb-2 mb-3 text-danger">Datos de reserva</h5>
+
+            <div class="row mb-2">
+                <label asp-for="FechaLlegada" class="col-sm-5 col-form-label">Fecha de llegada</label>
+                <div class="col-sm-7">
+                    <input asp-for="FechaLlegada" type="date" class="form-control recalcular-reserva" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label asp-for="FechaSalida" class="col-sm-5 col-form-label">Fecha de salida</label>
+                <div class="col-sm-7">
+                    <input asp-for="FechaSalida" type="date" class="form-control recalcular-reserva" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Noches</label>
+                <div class="col-sm-3">
+                    <input value="@Model.NumeroNoches" class="form-control" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label asp-for="NumeroPersonas" class="col-sm-5 col-form-label">Personas</label>
+                <div class="col-sm-4">
+                    <input asp-for="NumeroPersonas" type="number" min="1" class="form-control recalcular-reserva" />
+                    @if (Model.CapacidadMaxima > 0)
+                    {
+                        <small class="text-muted">Maximo @Model.CapacidadMaxima personas.</small>
+                    }
+                    <span asp-validation-for="NumeroPersonas" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Personas adicionales</label>
+                <div class="col-sm-4">
+                    <input value="@Model.PersonasAdicionales" class="form-control" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label asp-for="ServicioLavanderia" class="col-sm-5 col-form-label">Servicio de lavanderia</label>
+                <div class="col-sm-7 d-flex align-items-center">
+                    <input asp-for="ServicioLavanderia" class="form-check-input mt-0 recalcular-reserva" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Estado</label>
+                <div class="col-sm-7">
+                    <input value="@Model.Estado" class="form-control" readonly />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h5 class="border-bottom pb-2 mb-3 text-danger">Nuevo valor</h5>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Sede</label>
+                <div class="col-sm-7">
+                    <input value="@Model.NombreSede - @Model.Ciudad" class="form-control" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Alojamiento</label>
+                <div class="col-sm-7">
+                    <input value="@Model.NombreAlojamiento" class="form-control" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Dias ordinarios</label>
+                <div class="col-sm-3">
+                    <input value="@Model.DiasOrdinarios" class="form-control" readonly />
+                </div>
+                <div class="col-sm-4">
+                    <input value="@Model.ValorDiasOrdinarios.ToString("N0") @Model.Moneda" class="form-control text-end" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Dias especiales</label>
+                <div class="col-sm-3">
+                    <input value="@Model.DiasEspeciales" class="form-control" readonly />
+                </div>
+                <div class="col-sm-4">
+                    <input value="@Model.ValorDiasEspeciales.ToString("N0") @Model.Moneda" class="form-control text-end" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Lavanderia</label>
+                <div class="col-sm-7">
+                    <input value="@Model.ValorLavanderia.ToString("N0") @Model.Moneda" class="form-control text-end" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <label class="col-sm-5 col-form-label">Personas adicionales</label>
+                <div class="col-sm-7">
+                    <input value="@Model.SubtotalAdicionales.ToString("N0") @Model.Moneda" class="form-control text-end" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <label class="col-sm-5 col-form-label fw-bold">Valor total</label>
+                <div class="col-sm-7 fs-4 fw-bold text-danger">
+                    @Model.ValorTotal.ToString("N0") @Model.Moneda
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+        <a href="/Reservas/Mis-Reservas" class="btn btn-secondary px-4">Volver</a>
+        <div class="d-flex gap-2">
+            <button type="submit" formaction="/Reservas/Cancelar-Reserva/@Model.ReservaId"
+                    class="btn btn-outline-danger px-4"
+                    onclick="return confirm('Seguro que desea cancelar esta reserva?');">
+                Cancelar reserva
+            </button>
+            <button type="submit" formaction="/Reservas/Actualizar-Reserva" class="btn btn-danger px-4">Guardar cambios</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const formularioReserva = document.getElementById('formularioReserva');
+        const camposRecalculo = document.querySelectorAll('.recalcular-reserva');
+
+        camposRecalculo.forEach((campo) => {
+            campo.addEventListener('change', () => {
+                formularioReserva.requestSubmit();
+            });
+        });
+    </script>
+}

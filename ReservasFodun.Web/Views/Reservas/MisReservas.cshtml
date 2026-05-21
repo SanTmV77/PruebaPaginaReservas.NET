@@ -1,0 +1,83 @@
+@model List<ReservasFodun.Domain.Entities.Reserva>
+
+@{
+    ViewData["Title"] = "Mis reservas";
+}
+
+<h2 class="mb-4">Mis reservas</h2>
+
+@if (TempData["MensajeReserva"] is not null)
+{
+    <div class="alert alert-success">@TempData["MensajeReserva"]</div>
+}
+
+@if (TempData["ErrorReserva"] is not null)
+{
+    <div class="alert alert-danger">@TempData["ErrorReserva"]</div>
+}
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Lugar</th>
+                    <th>Alojamiento</th>
+                    <th>Fecha reserva</th>
+                    <th>Fecha llegada</th>
+                    <th>Fecha salida</th>
+                    <th>Personas</th>
+                    <th>Habitaciones</th>
+                    <th>Valor total</th>
+                    <th>Estado</th>
+                    <th>Pago</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reserva in Model)
+                {
+                    var detalle = reserva.Detalles.FirstOrDefault();
+                    <tr>
+                        <td>@reserva.Sitio?.Nombre</td>
+                        <td>@detalle?.Alojamiento?.Nombre</td>
+                        <td>@reserva.FechaReserva.ToString("yyyy-MM-dd")</td>
+                        <td>@reserva.FechaLlegada.ToString("yyyy-MM-dd")</td>
+                        <td>@reserva.FechaSalida.ToString("yyyy-MM-dd")</td>
+                        <td>@reserva.NumeroPersonas</td>
+                        <td>@reserva.NumeroHabitaciones</td>
+                        <td>@reserva.ValorTotal.ToString("N0") @reserva.Moneda</td>
+                        <td>@reserva.Estado</td>
+                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                        <td>
+                            @if (reserva.Estado != "Cancelada")
+                            {
+                                <div class="d-flex gap-2">
+                                    <a href="/Reservas/Editar-Reserva/@reserva.Id" class="btn btn-sm btn-outline-danger">
+                                        Editar
+                                    </a>
+                                    <form action="/Reservas/Cancelar-Reserva/@reserva.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                                onclick="return confirm('Seguro que desea cancelar esta reserva?');">
+                                            Cancelar
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Sin acciones</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Aun no tiene reservas registradas.</div>
+}

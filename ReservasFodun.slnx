@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ReservasFodun.Application/ReservasFodun.Application.csproj" />
+  <Project Path="ReservasFodun.Domain/ReservasFodun.Domain.csproj" />
+  <Project Path="ReservasFodun.Infrastructure/ReservasFodun.Infrastructure.csproj" />
+  <Project Path="ReservasFodun.Web/ReservasFodun.Web.csproj" />
+</Solution>
